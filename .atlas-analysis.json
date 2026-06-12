@@ -1,0 +1,43 @@
+{
+  "projectType": "general",
+  "projectName": "Cinematics",
+  "projectDescription": "A Paper Minecraft plugin that lets server operators record, play back, and manage cinematic camera transitions.",
+  "theme": "palm",
+  "primaryColor": "#040404",
+  "lightColor": "#e88d53",
+  "darkColor": "#4e5344",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "installation", "quickstart"]
+      },
+      {
+        "group": "Commands & Permissions",
+        "pages": ["commands/overview", "commands/record", "commands/play", "commands/delete", "commands/info", "commands/list"]
+      },
+      {
+        "group": "Configuration",
+        "pages": ["configuration/plugin-yml", "configuration/messages"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Record cinematic camera paths in-game",
+    "Play back smooth camera transitions for players",
+    "List and manage saved recordings",
+    "Delete unwanted recordings",
+    "Inspect recording metadata (name, frames, file size)",
+    "Internationalisation support (English and German out of the box)",
+    "Folia-compatible design",
+    "Permission-gated command access"
+  ],
+  "publicApiSurface": [
+    "/cinematic record <name>",
+    "/cinematic play <name>",
+    "/cinematic delete <name>",
+    "/cinematic info <name>",
+    "/cinematic list",
+    "cinematics.command.cinematic (permission node)"
+  ]
+}

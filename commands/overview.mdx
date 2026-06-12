@@ -1,0 +1,49 @@
+---
+title: "Cinematics Command Reference Overview"
+sidebarTitle: "Overview"
+description: "Complete reference for the /cinematic command — all subcommands, arguments, and the permission node that guards access."
+---
+
+The `/cinematic` command is the single entry point for every feature the Cinematics plugin exposes. Whether you are capturing a new camera path, replaying a saved sequence, or managing existing recordings, every action flows through this root command. No other top-level commands are registered by the plugin.
+
+## Permission
+
+All subcommands share the same permission guard defined on the root command node. A player or console sender must hold this permission before any subcommand can be executed.
+
+| Permission node | Description | Default |
+|---|---|---|
+| `cinematics.command.cinematic` | Grants access to the `/cinematic` command and all of its subcommands | op |
+
+## Subcommands
+
+| Subcommand | Syntax | Description |
+|---|---|---|
+| `record` | `/cinematic record <name>` | Start or stop recording a camera path |
+| `play` | `/cinematic play <name>` | Play back a saved recording |
+| `delete` | `/cinematic delete <name>` | Delete a saved recording |
+| `info` | `/cinematic info <name>` | Show metadata for a recording |
+| `list` | `/cinematic list` | List all saved recordings |
+
+<Note>
+  Every subcommand listed above requires the `cinematics.command.cinematic` permission node. Players who do not hold this permission will not see the command in tab-completion and will receive a denial message if they attempt to run it directly.
+</Note>
+
+## Subcommand Pages
+
+<CardGroup cols={2}>
+  <Card title="record" icon="circle-dot" href="/commands/record">
+    Start or stop recording a camera path under a chosen name.
+  </Card>
+  <Card title="play" icon="play" href="/commands/play">
+    Replay a saved camera path as a smooth cinematic transition.
+  </Card>
+  <Card title="delete" icon="trash" href="/commands/delete">
+    Permanently remove a saved recording from disk.
+  </Card>
+  <Card title="info" icon="circle-info" href="/commands/info">
+    Inspect the name, frame count, and file size of a recording.
+  </Card>
+  <Card title="list" icon="list" href="/commands/list">
+    Display every recording saved on the server along with the total count.
+  </Card>
+</CardGroup>

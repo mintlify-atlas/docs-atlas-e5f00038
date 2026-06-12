@@ -1,47 +1,123 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Cinematics in 5 Minutes"
+sidebarTitle: "Quickstart"
+description: "Record your first camera path and play it back as a cinematic transition — from plugin install to first playback in five minutes."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+In this guide you will record a camera path, confirm it saved correctly, and play it back as a smooth cinematic transition — all without leaving Minecraft. By the end you will have a working recording you can trigger whenever you like.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+<Tip>
+  Record in a **Creative** or **Spectator** world for the smoothest, most cinematic paths. You will be free from block collisions and gravity, letting you glide through the air and frame every angle exactly as you want it.
+</Tip>
 
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Steps
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Grant the Required Permission">
+    All `/cinematic` subcommands are gated behind the `cinematics.command.cinematic` permission node. Grant it to yourself before proceeding.
 
-    ```bash
-    npm install your-package
+    **Using LuckPerms (recommended):**
+
     ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
-
-    ```bash
-    your-cli init
+    /lp user <yourUsername> permission set cinematics.command.cinematic true
     ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
+    **Using OP (quick test only):**
+
+    ```
+    /op <yourUsername>
+    ```
+
+    Operators have all permissions by default, so this works for quick testing on a private server. For production environments, use a dedicated permissions plugin like LuckPerms.
+  </Step>
+
+  <Step title="Start Recording">
+    Choose a name for your recording — something descriptive works best (no spaces). Then run:
+
+    ```
+    /cinematic record my-intro
+    ```
+
+    Once the command is accepted, Cinematics begins capturing your position and view angle as a sequence of frames. **Move naturally** — walk, fly, pan the camera left and right, look up and down. Every position and orientation you pass through becomes part of the recorded path.
+
+    Some tips for great recordings:
+
+    - Move at a consistent, deliberate pace — sudden sprints create jarring jumps.
+    - Use Spectator mode to fly through walls or hover above builds for dramatic establishing shots.
+    - Plan your path before recording: walk it once without recording to get a feel for the flow.
+  </Step>
+
+  <Step title="Stop Recording">
+    When you have finished tracing your path, run the same command again to stop:
+
+    ```
+    /cinematic record my-intro
+    ```
+
+    Cinematics will stop capturing frames, serialise the recording, and save it to disk. A confirmation message will appear in chat indicating the recording was saved successfully.
+  </Step>
+
+  <Step title="Verify the Recording">
+    Confirm the recording was persisted correctly with two commands:
+
+    ```
+    /cinematic list
+    ```
+
+    This prints all saved recordings. You should see `my-intro` in the list.
+
+    ```
+    /cinematic info my-intro
+    ```
+
+    This displays metadata for the recording, including the **name**, **frame count** (the number of captured positions), and **file size** on disk. Use this to sanity-check that the recording captured the full path — a very low frame count may indicate you stopped too soon.
+  </Step>
+
+  <Step title="Play It Back">
+    You are ready to experience the cinematic. Run:
+
+    ```
+    /cinematic play my-intro
+    ```
+
+    The camera will smoothly transition along your recorded path. Sit back and enjoy the result — if anything feels off, simply delete the recording and try again:
+
+    ```
+    /cinematic delete my-intro
     ```
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Full Command Sequence
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+Here is the complete sequence from start to finish for quick reference:
+
+```
+/cinematic record my-intro
+# ... walk and look around to capture the path ...
+/cinematic record my-intro   # run again to stop recording
+/cinematic list
+/cinematic info my-intro
+/cinematic play my-intro
+```
+
+## What's Next?
+
+Now that you have your first recording, explore the full command reference and learn how to fine-tune the plugin's behaviour.
+
+<CardGroup cols={2}>
+  <Card
+    title="Commands Overview"
+    icon="terminal"
+    href="/commands/overview"
+  >
+    A full reference for every `/cinematic` subcommand, its arguments, and permission nodes.
+  </Card>
+  <Card
+    title="Plugin Configuration"
+    icon="gear"
+    href="/configuration/plugin-yml"
+  >
+    Explore the plugin.yml settings and understand how Cinematics registers itself on your server.
+  </Card>
+</CardGroup>

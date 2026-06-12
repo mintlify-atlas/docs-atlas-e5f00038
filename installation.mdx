@@ -1,0 +1,91 @@
+---
+title: "Install Cinematics on Your Minecraft Server"
+sidebarTitle: "Installation"
+description: "Step-by-step guide to downloading and installing the Cinematics plugin on a Paper or Folia server running Minecraft 1.21+."
+---
+
+This page walks you through downloading Cinematics from its official Hangar page and dropping it into your Paper or Folia server. The entire process takes just a few minutes and requires no configuration editing — sensible defaults ship out of the box.
+
+<Warning>
+  Cinematics requires **Paper API 1.21 or newer**. It will not load on Spigot or CraftBukkit because it relies on Paper-specific lifecycle events for command registration. Make sure your server software is [Paper](https://papermc.io/) or [Folia](https://papermc.io/software/folia) before proceeding.
+</Warning>
+
+## Installation Steps
+
+<Steps>
+  <Step title="Check Requirements">
+    Before downloading, confirm your environment meets the following requirements:
+
+    | Requirement | Minimum version |
+    |-------------|----------------|
+    | Server software | Paper or Folia |
+    | Minecraft | **1.21.5** (1.21+ supported) |
+    | Java | **21** or newer |
+
+    You can verify your Java version from the terminal:
+
+    ```bash
+    java -version
+    ```
+
+    And check your server version by running `/version` in-game or in the server console.
+  </Step>
+
+  <Step title="Download the JAR">
+    Head to the official Hangar page for Cinematics:
+
+    **[https://hangar.papermc.io/TheNextLvl-net/Cinematics](https://hangar.papermc.io/TheNextLvl-net/Cinematics)**
+
+    1. Select the **latest release** from the version list.
+    2. Under the **Paper** platform tab, click **Download** to save the `cinematics-<version>.jar` file to your computer.
+
+    Always download from the official Hangar page to ensure you get a verified, unmodified build.
+  </Step>
+
+  <Step title="Add to the Plugins Folder">
+    Copy the downloaded `.jar` file into your server's `plugins/` directory:
+
+    ```bash
+    # Example — adjust the path to match your server layout
+    cp cinematics-0.1.0.jar /path/to/your/server/plugins/
+    ```
+
+    Your `plugins/` folder should now contain the Cinematics JAR alongside any other installed plugins.
+  </Step>
+
+  <Step title="Start (or Restart) the Server">
+    Cinematics registers itself during server startup (load order: `STARTUP`), so you need to start or fully restart your server — a `/reload` is **not** sufficient and may cause unexpected behaviour with Paper lifecycle events.
+
+    ```bash
+    # Hard restart example (stop then start)
+    # In the server console:
+    stop
+    ```
+
+    Then start the server again using your normal launch script or service manager. Watch the startup log for a confirmation line indicating the plugin loaded successfully.
+  </Step>
+
+  <Step title="Verify the Installation">
+    Once the server is running, join and run the root command in-game:
+
+    ```
+    /cinematic
+    ```
+
+    If Cinematics is active, the command will be recognised by the server and you will see the command's usage or help output. If the command is unknown, double-check that:
+
+    - The JAR is present in `plugins/` and was not corrupt during download.
+    - Your server is running Paper or Folia 1.21+.
+    - The server console did not log any errors for the `Cinematics` plugin during startup.
+
+    You can also confirm the plugin is loaded by running `/plugins` and looking for **Cinematics** in the list (shown in green when active).
+  </Step>
+</Steps>
+
+## No Additional Configuration Needed
+
+Cinematics is designed to work immediately after installation. There are no mandatory configuration files to edit and no API keys to set up — just install the JAR and start recording. As the plugin matures, optional configuration options will be documented in the [Plugin Configuration](/configuration/plugin-yml) page.
+
+## Folia Support
+
+Cinematics officially supports **[Folia](https://papermc.io/software/folia)**, PaperMC's regionised multi-threading fork. The installation process is identical — drop the same JAR into your Folia server's `plugins/` folder. No separate Folia build is required.
